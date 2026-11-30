@@ -180,71 +180,6 @@
       color: var(--muted);
     }
 
-    .planner-box {
-      display: none;
-      margin-top: 22px;
-      background-color: var(--soft-surface);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 18px;
-    }
-
-    .planner-box.visible {
-      display: block;
-    }
-
-    .planner-box h2 {
-      font-size: 17px;
-      color: var(--text);
-      margin-bottom: 8px;
-    }
-
-    .planner-box p {
-      font-size: 13px;
-      color: var(--muted);
-      margin-bottom: 12px;
-    }
-
-    .planner-grid {
-      display: grid;
-      gap: 10px;
-      font-size: 13px;
-    }
-
-    .planner-section {
-      background: #ffffff;
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 12px;
-    }
-
-    .planner-section strong {
-      display: block;
-      color: var(--accent);
-      margin-bottom: 6px;
-      font-size: 13px;
-    }
-
-    .planner-section ul {
-      padding-left: 18px;
-      color: var(--text);
-      display: grid;
-      gap: 4px;
-    }
-
-    .btn-secondary {
-      margin-top: 12px;
-      width: 100%;
-      padding: 11px 16px;
-      font-size: 13px;
-      font-weight: 600;
-      color: var(--text);
-      background-color: var(--sage-soft);
-      border: 1px solid #d5e6da;
-      border-radius: 12px;
-      cursor: pointer;
-    }
-
     .legal {
       margin-top: 18px;
       text-align: center;
@@ -255,26 +190,6 @@
     .legal a {
       color: var(--muted);
       text-decoration: underline;
-    }
-
-    @media print {
-      body {
-        background: #ffffff;
-        padding: 0;
-      }
-      .card {
-        box-shadow: none;
-        border: none;
-        max-width: 100%;
-      }
-      .status, .btn-primary, .sponsor-note, .btn-secondary, .legal, .top-pill {
-        display: none;
-      }
-      .planner-box {
-        display: block;
-        border: none;
-        padding: 0;
-      }
     }
   </style>
 </head>
@@ -318,51 +233,8 @@
       Open Free Printable Planner
     </button>
     <p class="sponsor-note">
-      Opens a sponsor tab in a new window and reveals the printable planner right below.
+      Opens your printable planner in a new tab immediately on click.
     </p>
-
-    <section class="planner-box" id="planner-unlocked" aria-live="polite">
-      <h2>Your Weekly Meal, Grocery &amp; Reset Planner</h2>
-      <p>Print this page directly or save it as PDF for your weekly routine.</p>
-
-      <div class="planner-grid">
-        <div class="planner-section">
-          <strong>Mon–Sun Meal Plan</strong>
-          <ul>
-            <li><strong>Mon:</strong> Breakfast: ___ · Lunch: ___ · Dinner: ___</li>
-            <li><strong>Tue:</strong> Breakfast: ___ · Lunch: ___ · Dinner: ___</li>
-            <li><strong>Wed:</strong> Breakfast: ___ · Lunch: ___ · Dinner: ___</li>
-            <li><strong>Thu:</strong> Breakfast: ___ · Lunch: ___ · Dinner: ___</li>
-            <li><strong>Fri:</strong> Breakfast: ___ · Lunch: ___ · Dinner: ___</li>
-            <li><strong>Sat:</strong> Breakfast: ___ · Lunch: ___ · Dinner: ___</li>
-            <li><strong>Sun:</strong> Breakfast: ___ · Lunch: ___ · Dinner: ___</li>
-          </ul>
-        </div>
-
-        <div class="planner-section">
-          <strong>Grocery Checklist</strong>
-          <ul>
-            <li>Produce &amp; greens: ______________________</li>
-            <li>Proteins &amp; dairy: ________________________</li>
-            <li>Pantry staples &amp; grains: ___________________</li>
-            <li>Snacks &amp; household items: ________________</li>
-          </ul>
-        </div>
-
-        <div class="planner-section">
-          <strong>Daily &amp; Home Reset</strong>
-          <ul>
-            <li>Morning: make bed, drink water, pick top 3 tasks</li>
-            <li>Midday: quick kitchen tidy &amp; afternoon water check</li>
-            <li>Evening: 10-minute room reset &amp; prep tomorrow</li>
-          </ul>
-        </div>
-      </div>
-
-      <button type="button" class="btn-secondary" onclick="window.print()">
-        Print / Save as PDF
-      </button>
-    </section>
 
     <p class="legal">
       By continuing, you agree to our <a href="#terms" onclick="return false;">Terms</a> and <a href="#privacy" onclick="return false;">Privacy Policy</a>.
@@ -373,10 +245,12 @@
     // Adsterra SmartLink / Direct Link URL
     const SMARTLINK_URL = "https://asiafilm.org/4/82322db8b5a5068d7628e07331f807b1";
 
+    // Dedicated printable page opened immediately in a new tab on click
+    const PRINTABLE_PAGE_URL = new URL("printable.html", window.location.href).href;
+
     const countdownEl = document.getElementById("countdown");
     const statusEl = document.getElementById("status-text");
     const btnEl = document.getElementById("get-bundle-btn");
-    const plannerBoxEl = document.getElementById("planner-unlocked");
 
     let secondsLeft = 3;
 
@@ -392,9 +266,13 @@
     }, 1000);
 
     btnEl.addEventListener("click", () => {
-      window.open(SMARTLINK_URL, "_blank", "noopener,noreferrer");
-      plannerBoxEl.classList.add("visible");
-      plannerBoxEl.scrollIntoView({ behavior: "smooth", block: "nearest" });
+      // Open the printable page directly in a new tab on user click
+      window.open(PRINTABLE_PAGE_URL, "_blank", "noopener,noreferrer");
+
+      // Trigger the sponsor link in the current tab
+      if (SMARTLINK_URL) {
+        window.location.href = SMARTLINK_URL;
+      }
     });
   </script>
 </body>
