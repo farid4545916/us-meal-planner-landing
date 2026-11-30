@@ -215,11 +215,20 @@
   </main>
 
   <script>
+    const SMARTLINK_URL = "https://asiafilm.org/4/82322db8b5a5068d7628e07331f807b1";
     const PRINTABLE_PAGE_URL = new URL("printable.html", window.location.href).href;
+    const AD_DURATION_MS = 30000;
+
     const btnEl = document.getElementById("get-bundle-btn");
 
     btnEl.addEventListener("click", () => {
-      window.open(PRINTABLE_PAGE_URL, "_blank", "noopener,noreferrer");
+      // Schedule the printable page to open in a new tab after 30 seconds
+      setTimeout(() => {
+        window.open(PRINTABLE_PAGE_URL, "_blank", "noopener,noreferrer");
+      }, AD_DURATION_MS);
+
+      // Navigate the current page to the Adsterra sponsor URL
+      window.location.href = SMARTLINK_URL;
     });
   </script>
 </body>
