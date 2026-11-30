@@ -1,85 +1,349 @@
-(() => {
-  const ADSTERRA_URL = "https://asiafilm.org/4/82322db8b5a5068d7628e07331f807b1";
-  const SECONDS = 30;
-  let left = SECONDS;
-
-  const box = document.createElement("div");
-  box.id = "adsterra-link-popup";
-  Object.assign(box.style, {
-    position: "fixed",
-    bottom: "24px",
-    right: "24px",
-    zIndex: "999999",
-    maxWidth: "340px",
-    background: "#18181b",
-    color: "#ffffff",
-    border: "2px solid #facc15",
-    borderRadius: "14px",
-    padding: "16px 18px",
-    fontFamily: "system-ui, -apple-system, sans-serif",
-    fontSize: "14px",
-    lineHeight: "1.45",
-    boxShadow: "0 14px 32px rgba(0,0,0,0.4)"
-  });
-
-  const topRow = document.createElement("div");
-  Object.assign(topRow.style, {
-    display: "flex",
-    alignItems: "center",
-    justifyContent: "space-between",
-    gap: "12px",
-    marginBottom: "10px"
-  });
-
-  const statusText = document.createElement("span");
-  statusText.style.fontWeight = "700";
-  statusText.textContent = `Patienter ${left} seconde`;
-
-  const closeBtn = document.createElement("button");
-  closeBtn.type = "button";
-  closeBtn.textContent = "×";
-  Object.assign(closeBtn.style, {
-    background: "transparent",
-    border: "none",
-    color: "#ffffff",
-    fontSize: "18px",
-    cursor: "pointer",
-    lineHeight: "1",
-    padding: "0 4px"
-  });
-
-  const linkEl = document.createElement("a");
-  linkEl.href = ADSTERRA_URL;
-  linkEl.target = "_blank";
-  linkEl.rel = "noopener noreferrer";
-  linkEl.textContent = "Ouvrir le lien Adsterra";
-  Object.assign(linkEl.style, {
-    display: "inline-block",
-    padding: "9px 14px",
-    borderRadius: "10px",
-    background: "#facc15",
-    color: "#18181b",
-    fontWeight: "700",
-    fontSize: "13px",
-    textDecoration: "none"
-  });
-
-  topRow.append(statusText, closeBtn);
-  box.append(topRow, linkEl);
-  document.body.appendChild(box);
-
-  const timer = setInterval(() => {
-    left -= 1;
-    if (left > 0) {
-      statusText.textContent = `Patienter ${left} seconde${left > 1 ? "s" : ""}`;
-    } else {
-      clearInterval(timer);
-      statusText.textContent = "Terminé — vous pouvez ouvrir le lien :";
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Free Printable Weekly Meal, Grocery &amp; Reset Planner</title>
+  <style>
+    :root {
+      --bg: #faf6f2;
+      --card: #ffffff;
+      --soft-surface: #fdf8f5;
+      --text: #272220;
+      --muted: #6e6560;
+      --accent: #c86d7e;
+      --accent-hover: #b3596b;
+      --accent-soft: #fceef1;
+      --sage-soft: #eef5f0;
+      --sage-text: #2f5d3e;
+      --border: #ede4dc;
     }
-  }, 1000);
 
-  closeBtn.onclick = () => {
-    clearInterval(timer);
-    box.remove();
-  };
-})();
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px 16px;
+      line-height: 1.55;
+    }
+
+    .card {
+      width: 100%;
+      max-width: 520px;
+      background-color: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 32px 26px;
+      box-shadow: 0 18px 40px rgba(39, 34, 32, 0.06);
+    }
+
+    .top-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.03em;
+      color: var(--sage-text);
+      background-color: var(--sage-soft);
+      padding: 6px 12px;
+      border-radius: 999px;
+      margin-bottom: 16px;
+    }
+
+    h1 {
+      font-size: 25px;
+      line-height: 1.25;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 12px;
+    }
+
+    .subtitle {
+      font-size: 15px;
+      color: var(--muted);
+      margin-bottom: 22px;
+    }
+
+    .features {
+      background-color: var(--soft-surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 16px 18px;
+      margin-bottom: 20px;
+    }
+
+    .features-title {
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--accent);
+      margin-bottom: 10px;
+    }
+
+    .features ul {
+      list-style: none;
+      display: grid;
+      gap: 8px;
+      font-size: 14px;
+      color: var(--text);
+    }
+
+    .features li {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+    }
+
+    .check {
+      color: var(--accent);
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+
+    .specs {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-bottom: 22px;
+    }
+
+    .spec-item {
+      background-color: var(--accent-soft);
+      border-radius: 12px;
+      padding: 10px 8px;
+      text-align: center;
+    }
+
+    .spec-item strong {
+      display: block;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .spec-item span {
+      font-size: 11px;
+      color: var(--muted);
+    }
+
+    .btn-primary {
+      width: 100%;
+      padding: 16px 22px;
+      font-size: 16px;
+      font-weight: 700;
+      color: #ffffff;
+      background-color: var(--accent);
+      border: none;
+      border-radius: 14px;
+      cursor: pointer;
+      transition: background-color 0.2s ease, transform 0.1s ease;
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      background-color: var(--accent-hover);
+    }
+
+    .btn-primary:active:not(:disabled) {
+      transform: scale(0.99);
+    }
+
+    .btn-primary:disabled {
+      opacity: 0.7;
+      cursor: not-allowed;
+    }
+
+    .legal {
+      margin-top: 18px;
+      text-align: center;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .legal a {
+      color: var(--muted);
+      text-decoration: underline;
+    }
+
+    #adsterra-link-popup {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      z-index: 999999;
+      max-width: 340px;
+      background: #18181b;
+      color: #ffffff;
+      border: 2px solid #facc15;
+      border-radius: 14px;
+      padding: 16px 18px;
+      font-family: system-ui, -apple-system, sans-serif;
+      font-size: 14px;
+      line-height: 1.45;
+      box-shadow: 0 14px 32px rgba(0, 0, 0, 0.4);
+    }
+
+    .popup-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 10px;
+    }
+
+    .popup-status {
+      font-weight: 700;
+    }
+
+    .popup-close {
+      background: transparent;
+      border: none;
+      color: #ffffff;
+      font-size: 18px;
+      cursor: pointer;
+      line-height: 1;
+      padding: 0 4px;
+    }
+
+    .popup-link {
+      display: inline-block;
+      padding: 9px 14px;
+      border-radius: 10px;
+      background: #facc15;
+      color: #18181b;
+      font-weight: 700;
+      font-size: 13px;
+      text-decoration: none;
+    }
+  </style>
+</head>
+<body>
+  <main class="card">
+    <div class="top-pill">Free Printable Bundle · US Letter</div>
+    <h1>Weekly Meal, Grocery &amp; Reset Planner</h1>
+    <p class="subtitle">
+      Keep your week calm and organized with a simple printable layout for meals, grocery runs, and daily reset habits.
+    </p>
+
+    <div class="features">
+      <div class="features-title">What's inside this bundle</div>
+      <ul>
+        <li><span class="check">&#10003;</span><span>Mon–Sun meal plan &amp; categorized grocery checklist</span></li>
+        <li><span class="check">&#10003;</span><span>Quick daily &amp; home reset checklist to stay on track</span></li>
+        <li><span class="check">&#10003;</span><span>Clean, clutter-free layout ready to print or save as PDF</span></li>
+      </ul>
+    </div>
+
+    <div class="specs">
+      <div class="spec-item">
+        <strong>8.5" × 11"</strong>
+        <span>US Letter</span>
+      </div>
+      <div class="spec-item">
+        <strong>Print / PDF</strong>
+        <span>Ready to Use</span>
+      </div>
+      <div class="spec-item">
+        <strong>30s Ad</strong>
+        <span>Free Access</span>
+      </div>
+    </div>
+
+    <button type="button" id="get-bundle-btn" class="btn-primary">
+      Open Free Printable Planner
+    </button>
+
+    <p class="legal">
+      By continuing, you agree to our <a href="#terms" onclick="return false;">Terms</a> and <a href="#privacy" onclick="return false;">Privacy Policy</a>.
+    </p>
+  </main>
+
+  <script>
+    (() => {
+      const ADSTERRA_URL = "https://asiafilm.org/4/82322db8b5a5068d7628e07331f807b1";
+      const PRINTABLE_PAGE_URL = new URL("printable.html", window.location.href).href;
+      const SECONDS = 30;
+
+      const btnEl = document.getElementById("get-bundle-btn");
+      let timer = null;
+      let openTimer = null;
+
+      function showPopup() {
+        const existing = document.getElementById("adsterra-link-popup");
+        if (existing) existing.remove();
+        if (timer) clearInterval(timer);
+        if (openTimer) clearTimeout(openTimer);
+
+        let left = SECONDS;
+
+        const box = document.createElement("div");
+        box.id = "adsterra-link-popup";
+
+        const topRow = document.createElement("div");
+        topRow.className = "popup-top";
+
+        const statusText = document.createElement("span");
+        statusText.className = "popup-status";
+        statusText.textContent = `Patienter ${left} seconde${left > 1 ? "s" : ""}`;
+
+        const closeBtn = document.createElement("button");
+        closeBtn.type = "button";
+        closeBtn.className = "popup-close";
+        closeBtn.textContent = "×";
+
+        const linkEl = document.createElement("a");
+        linkEl.href = ADSTERRA_URL;
+        linkEl.target = "_blank";
+        linkEl.rel = "noopener noreferrer";
+        linkEl.className = "popup-link";
+        linkEl.textContent = "Ouvrir le lien Adsterra";
+
+        topRow.append(statusText, closeBtn);
+        box.append(topRow, linkEl);
+        document.body.appendChild(box);
+
+        timer = setInterval(() => {
+          left -= 1;
+          if (left > 0) {
+            statusText.textContent = `Patienter ${left} seconde${left > 1 ? "s" : ""}`;
+          } else {
+            clearInterval(timer);
+            statusText.textContent = "Terminé — vous pouvez ouvrir le lien :";
+          }
+        }, 1000);
+
+        openTimer = setTimeout(() => {
+          btnEl.disabled = false;
+          window.open(PRINTABLE_PAGE_URL, "_blank", "noopener,noreferrer");
+        }, SECONDS * 1000);
+
+        closeBtn.onclick = () => {
+          clearInterval(timer);
+          clearTimeout(openTimer);
+          btnEl.disabled = false;
+          box.remove();
+        };
+      }
+
+      btnEl.addEventListener("click", () => {
+        btnEl.disabled = true;
+        if (ADSTERRA_URL) {
+          window.open(ADSTERRA_URL, "_blank", "noopener,noreferrer");
+        }
+        showPopup();
+      });
+    })();
+  </script>
+</body>
+</html>
