@@ -139,6 +139,21 @@
       color: var(--muted);
     }
 
+    .wait-status {
+      text-align: center;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--accent);
+      background-color: var(--accent-soft);
+      border-radius: 10px;
+      padding: 9px 12px;
+      margin-bottom: 14px;
+      min-height: 36px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
     .btn-primary {
       width: 100%;
       padding: 16px 22px;
@@ -152,12 +167,24 @@
       transition: background-color 0.2s ease, transform 0.1s ease;
     }
 
-    .btn-primary:hover {
+    .btn-primary:hover:not(:disabled) {
       background-color: var(--accent-hover);
     }
 
-    .btn-primary:active {
+    .btn-primary:active:not(:disabled) {
       transform: scale(0.99);
+    }
+
+    .btn-primary:disabled {
+      opacity: 0.7;
+      cursor: not-allowed;
+    }
+
+    .sponsor-note {
+      margin-top: 10px;
+      text-align: center;
+      font-size: 12px;
+      color: var(--muted);
     }
 
     .legal {
@@ -205,9 +232,17 @@
       </div>
     </div>
 
+    <div class="wait-status" id="wait-status">
+      Your printable planner is ready.
+    </div>
+
     <button type="button" id="get-bundle-btn" class="btn-primary">
       Open Free Printable Planner
     </button>
+
+    <p class="sponsor-note" id="sponsor-note">
+      Sponsor ad opens first — please wait 30s for the printable page to open in a new tab.
+    </p>
 
     <p class="legal">
       By continuing, you agree to our <a href="#terms" onclick="return false;">Terms</a> and <a href="#privacy" onclick="return false;">Privacy Policy</a>.
@@ -217,18 +252,41 @@
   <script>
     const SMARTLINK_URL = "https://asiafilm.org/4/82322db8b5a5068d7628e07331f807b1";
     const PRINTABLE_PAGE_URL = new URL("printable.html", window.location.href).href;
-    const AD_DURATION_MS = 30000;
+    const WAIT_SECONDS = 30;
 
     const btnEl = document.getElementById("get-bundle-btn");
+    const waitStatusEl = document.getElementById("wait-status");
+    const noteEl = document.getElementById("sponsor-note");
+
+    let countdownTimer = null;
 
     btnEl.addEventListener("click", () => {
-      // Schedule the printable page to open in a new tab after 30 seconds
-      setTimeout(() => {
-        window.open(PRINTABLE_PAGE_URL, "_blank", "noopener,noreferrer");
-      }, AD_DURATION_MS);
+      if (countdownTimer) {
+        clearInterval(countdownTimer);
+      }
 
-      // Navigate the current page to the Adsterra sponsor URL
-      window.location.href = SMARTLINK_URL;
+      // Open the Adsterra offer
+      if (SMARTLINK_URL) {
+        window.open(SMARTLINK_URL, "_blank", "noopener,noreferrer");
+      }
+
+      let remaining = WAIT_SECONDS;
+      btnEl.disabled = true;
+      waitStatusEl.textContent = `Please wait a moment… Printable page opens in ${remaining}s`;
+      noteEl.textContent = "Ad opened — keeping timer active while your printable page prepares.";
+
+      countdownTimer = setInterval(() => {
+        remaining -= 1;
+        if (remaining > 0) {
+          waitStatusEl.textContent = `Please wait a moment… Printable page opens in ${remaining}s`;
+        } else {
+          clearInterval(countdownTimer);
+          waitStatusEl.textContent = "Opening your printable planner in a new tab…";
+          noteEl.textContent = "Printable page opened.";
+          btnEl.disabled = false;
+          window.open(PRINTABLE_PAGE_URL, "_blank", "noopener,noreferrer");
+        }
+      }, 1000);
     });
   </script>
 </body>
