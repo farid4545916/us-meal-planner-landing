@@ -173,6 +173,13 @@
       cursor: not-allowed;
     }
 
+    .sponsor-note {
+      margin-top: 10px;
+      text-align: center;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
     .planner-box {
       display: none;
       margin-top: 22px;
@@ -260,7 +267,7 @@
         border: none;
         max-width: 100%;
       }
-      .status, .btn-primary, .btn-secondary, .legal, .top-pill {
+      .status, .btn-primary, .sponsor-note, .btn-secondary, .legal, .top-pill {
         display: none;
       }
       .planner-box {
@@ -284,7 +291,7 @@
       <ul>
         <li><span class="check">&#10003;</span><span>Mon–Sun meal plan &amp; categorized grocery checklist</span></li>
         <li><span class="check">&#10003;</span><span>Quick daily &amp; home reset checklist to stay on track</span></li>
-        <li><span class="check">&#10003;</span><span>Clean, clutter-free layout ready to print or fill digitally</span></li>
+        <li><span class="check">&#10003;</span><span>Clean, clutter-free layout ready to print or save as PDF</span></li>
       </ul>
     </div>
 
@@ -294,7 +301,7 @@
         <span>US Letter</span>
       </div>
       <div class="spec-item">
-        <strong>PDF / ZIP</strong>
+        <strong>Print / PDF</strong>
         <span>Ready to Use</span>
       </div>
       <div class="spec-item">
@@ -304,12 +311,15 @@
     </div>
 
     <div class="status" id="status-text">
-      Preparing your download in <span id="countdown">3</span>s...
+      Unlocking your printable planner in <span id="countdown">3</span>s...
     </div>
 
     <button type="button" id="get-bundle-btn" class="btn-primary" disabled>
-      Get Free Printable Planner
+      Open Free Printable Planner
     </button>
+    <p class="sponsor-note">
+      Opens a sponsor tab in a new window and reveals the printable planner right below.
+    </p>
 
     <section class="planner-box" id="planner-unlocked" aria-live="polite">
       <h2>Your Weekly Meal, Grocery &amp; Reset Planner</h2>
@@ -363,10 +373,6 @@
     // Adsterra SmartLink / Direct Link URL
     const SMARTLINK_URL = "https://asiafilm.org/4/82322db8b5a5068d7628e07331f807b1";
 
-    // Optional: set an external PDF/ZIP URL if you prefer redirecting after opening the sponsor tab.
-    // Leave empty ("") to reveal the printable planner directly on this page.
-    const DOWNLOAD_TARGET_URL = "";
-
     const countdownEl = document.getElementById("countdown");
     const statusEl = document.getElementById("status-text");
     const btnEl = document.getElementById("get-bundle-btn");
@@ -387,15 +393,8 @@
 
     btnEl.addEventListener("click", () => {
       window.open(SMARTLINK_URL, "_blank", "noopener,noreferrer");
-
-      if (DOWNLOAD_TARGET_URL) {
-        setTimeout(() => {
-          window.location.href = DOWNLOAD_TARGET_URL;
-        }, 500);
-      } else {
-        plannerBoxEl.classList.add("visible");
-        plannerBoxEl.scrollIntoView({ behavior: "smooth", block: "nearest" });
-      }
+      plannerBoxEl.classList.add("visible");
+      plannerBoxEl.scrollIntoView({ behavior: "smooth", block: "nearest" });
     });
   </script>
 </body>
