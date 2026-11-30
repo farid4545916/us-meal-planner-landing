@@ -263,14 +263,14 @@
         <span>Ready to Use</span>
       </div>
       <div class="spec-item">
-        <strong>30s Ad</strong>
+        <strong>5s Ad</strong>
         <span>Free Access</span>
       </div>
     </div>
 
     <button type="button" id="get-bundle-btn" class="btn-primary">
       <span>Open Free Printable Planner</span>
-      <span id="btn-subtext" class="btn-subtext">After 30 seconds, the printable opens in a new page.</span>
+      <span id="btn-subtext" class="btn-subtext">After 5 seconds, the printable opens in a new page.</span>
     </button>
 
     <p class="legal">
@@ -282,7 +282,7 @@
     (() => {
       const ADSTERRA_URL = "https://asiafilm.org/4/82322db8b5a5068d7628e07331f807b1";
       const PRINTABLE_PAGE_URL = new URL("printable.html", window.location.href).href;
-      const SECONDS = 30;
+      const SECONDS = 5;
 
       const btnEl = document.getElementById("get-bundle-btn");
       const subtextEl = document.getElementById("btn-subtext");
@@ -337,7 +337,7 @@
 
         openTimer = setTimeout(() => {
           btnEl.disabled = false;
-          subtextEl.textContent = "After 30 seconds, the printable opens in a new page.";
+          subtextEl.textContent = "After 5 seconds, the printable opens in a new page.";
           window.open(PRINTABLE_PAGE_URL, "_blank", "noopener,noreferrer");
         }, SECONDS * 1000);
 
@@ -345,7 +345,7 @@
           clearInterval(timer);
           clearTimeout(openTimer);
           btnEl.disabled = false;
-          subtextEl.textContent = "After 30 seconds, the printable opens in a new page.";
+          subtextEl.textContent = "After 5 seconds, the printable opens in a new page.";
           box.remove();
         };
       }
