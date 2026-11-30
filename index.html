@@ -241,7 +241,7 @@
     </button>
 
     <p class="sponsor-note" id="sponsor-note">
-      Sponsor ad opens first — please wait 30s for the printable page to open in a new tab.
+      Veuillez patienter 30 seconde — la page du printable s'ouvrira dans un nouvel onglet.
     </p>
 
     <p class="legal">
@@ -265,24 +265,24 @@
         clearInterval(countdownTimer);
       }
 
-      // Open the Adsterra offer
       if (SMARTLINK_URL) {
         window.open(SMARTLINK_URL, "_blank", "noopener,noreferrer");
       }
 
       let remaining = WAIT_SECONDS;
       btnEl.disabled = true;
-      waitStatusEl.textContent = `Please wait a moment… Printable page opens in ${remaining}s`;
-      noteEl.textContent = "Ad opened — keeping timer active while your printable page prepares.";
+      waitStatusEl.textContent = `Veuillez patienter ${remaining} seconde(s)…`;
+      noteEl.textContent = `Veuillez patienter ${remaining} seconde avant l'ouverture de la page printable.`;
 
       countdownTimer = setInterval(() => {
         remaining -= 1;
         if (remaining > 0) {
-          waitStatusEl.textContent = `Please wait a moment… Printable page opens in ${remaining}s`;
+          waitStatusEl.textContent = `Veuillez patienter ${remaining} seconde(s)…`;
+          noteEl.textContent = `Veuillez patienter ${remaining} seconde(s) avant l'ouverture de la page printable.`;
         } else {
           clearInterval(countdownTimer);
-          waitStatusEl.textContent = "Opening your printable planner in a new tab…";
-          noteEl.textContent = "Printable page opened.";
+          waitStatusEl.textContent = "Ouverture de la page printable…";
+          noteEl.textContent = "Page printable ouverte.";
           btnEl.disabled = false;
           window.open(PRINTABLE_PAGE_URL, "_blank", "noopener,noreferrer");
         }
