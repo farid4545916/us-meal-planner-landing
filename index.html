@@ -139,14 +139,6 @@
       color: var(--muted);
     }
 
-    .status {
-      text-align: center;
-      font-size: 13px;
-      color: var(--muted);
-      margin-bottom: 14px;
-      min-height: 20px;
-    }
-
     .btn-primary {
       width: 100%;
       padding: 16px 22px;
@@ -160,40 +152,12 @@
       transition: background-color 0.2s ease, transform 0.1s ease;
     }
 
-    .btn-primary:hover:not(:disabled) {
+    .btn-primary:hover {
       background-color: var(--accent-hover);
     }
 
-    .btn-primary:active:not(:disabled) {
+    .btn-primary:active {
       transform: scale(0.99);
-    }
-
-    .btn-primary:disabled {
-      opacity: 0.65;
-      cursor: not-allowed;
-    }
-
-    .sponsor-note {
-      margin-top: 10px;
-      text-align: center;
-      font-size: 12px;
-      color: var(--muted);
-    }
-
-    .fallback-link {
-      display: none;
-      margin-top: 12px;
-      text-align: center;
-      font-size: 13px;
-    }
-
-    .fallback-link.visible {
-      display: block;
-    }
-
-    .fallback-link a {
-      color: var(--accent);
-      font-weight: 600;
     }
 
     .legal {
@@ -236,26 +200,14 @@
         <span>Ready to Use</span>
       </div>
       <div class="spec-item">
-        <strong>Instant</strong>
+        <strong>30s Ad</strong>
         <span>Free Access</span>
       </div>
     </div>
 
-    <div class="status" id="status-text">
-      Unlocking your printable planner in <span id="countdown">3</span>s...
-    </div>
-
-    <button type="button" id="get-bundle-btn" class="btn-primary" disabled>
+    <button type="button" id="get-bundle-btn" class="btn-primary">
       Open Free Printable Planner
     </button>
-    <p class="sponsor-note" id="sponsor-note">
-      Shows the sponsor offer first, then opens your printable planner in a new tab after 30s.
-    </p>
-    <p class="fallback-link" id="fallback-box">
-      <a id="fallback-anchor" href="printable.html" target="_blank" rel="noopener noreferrer">
-        Open Printable Planner now
-      </a>
-    </p>
 
     <p class="legal">
       By continuing, you agree to our <a href="#terms" onclick="return false;">Terms</a> and <a href="#privacy" onclick="return false;">Privacy Policy</a>.
@@ -263,64 +215,11 @@
   </main>
 
   <script>
-    // Adsterra SmartLink / Direct Link URL
-    const SMARTLINK_URL = "https://asiafilm.org/4/82322db8b5a5068d7628e07331f807b1";
-
-    // Dedicated printable page opened in a new tab after the sponsor step
     const PRINTABLE_PAGE_URL = new URL("printable.html", window.location.href).href;
-
-    // Delay before opening printable.html so the sponsor page is shown first
-    const PRINTABLE_DELAY_SECONDS = 30;
-
-    const countdownEl = document.getElementById("countdown");
-    const statusEl = document.getElementById("status-text");
     const btnEl = document.getElementById("get-bundle-btn");
-    const noteEl = document.getElementById("sponsor-note");
-    const fallbackBoxEl = document.getElementById("fallback-box");
-    const fallbackAnchorEl = document.getElementById("fallback-anchor");
-
-    fallbackAnchorEl.href = PRINTABLE_PAGE_URL;
-
-    let unlockLeft = 3;
-    let printableTimer = null;
-
-    const unlockInterval = setInterval(() => {
-      unlockLeft -= 1;
-      if (unlockLeft > 0) {
-        countdownEl.textContent = unlockLeft;
-      } else {
-        clearInterval(unlockInterval);
-        statusEl.textContent = "Your printable planner is ready.";
-        btnEl.disabled = false;
-      }
-    }, 1000);
 
     btnEl.addEventListener("click", () => {
-      if (printableTimer) {
-        clearInterval(printableTimer);
-      }
-
-      // Open the Adsterra offer first in a new tab
-      if (SMARTLINK_URL) {
-        window.open(SMARTLINK_URL, "_blank", "noopener,noreferrer");
-      }
-
-      let waitLeft = PRINTABLE_DELAY_SECONDS;
-      btnEl.disabled = true;
-      fallbackBoxEl.classList.add("visible");
-      noteEl.textContent = `Sponsor opened. Printable planner opens in a new tab in ${waitLeft}s...`;
-
-      printableTimer = setInterval(() => {
-        waitLeft -= 1;
-        if (waitLeft > 0) {
-          noteEl.textContent = `Sponsor opened. Printable planner opens in a new tab in ${waitLeft}s...`;
-        } else {
-          clearInterval(printableTimer);
-          noteEl.textContent = "Opening your printable planner in a new tab...";
-          btnEl.disabled = false;
-          window.open(PRINTABLE_PAGE_URL, "_blank", "noopener,noreferrer");
-        }
-      }, 1000);
+      window.open(PRINTABLE_PAGE_URL, "_blank", "noopener,noreferrer");
     });
   </script>
 </body>
