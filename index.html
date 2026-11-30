@@ -180,6 +180,22 @@
       color: var(--muted);
     }
 
+    .fallback-link {
+      display: none;
+      margin-top: 12px;
+      text-align: center;
+      font-size: 13px;
+    }
+
+    .fallback-link.visible {
+      display: block;
+    }
+
+    .fallback-link a {
+      color: var(--accent);
+      font-weight: 600;
+    }
+
     .legal {
       margin-top: 18px;
       text-align: center;
@@ -232,8 +248,13 @@
     <button type="button" id="get-bundle-btn" class="btn-primary" disabled>
       Open Free Printable Planner
     </button>
-    <p class="sponsor-note">
-      Opens your printable planner in a new tab immediately on click.
+    <p class="sponsor-note" id="sponsor-note">
+      Shows the sponsor offer first, then opens your printable planner in a new tab after 30s.
+    </p>
+    <p class="fallback-link" id="fallback-box">
+      <a id="fallback-anchor" href="printable.html" target="_blank" rel="noopener noreferrer">
+        Open Printable Planner now
+      </a>
     </p>
 
     <p class="legal">
@@ -245,34 +266,61 @@
     // Adsterra SmartLink / Direct Link URL
     const SMARTLINK_URL = "https://asiafilm.org/4/82322db8b5a5068d7628e07331f807b1";
 
-    // Dedicated printable page opened immediately in a new tab on click
+    // Dedicated printable page opened in a new tab after the sponsor step
     const PRINTABLE_PAGE_URL = new URL("printable.html", window.location.href).href;
+
+    // Delay before opening printable.html so the sponsor page is shown first
+    const PRINTABLE_DELAY_SECONDS = 30;
 
     const countdownEl = document.getElementById("countdown");
     const statusEl = document.getElementById("status-text");
     const btnEl = document.getElementById("get-bundle-btn");
+    const noteEl = document.getElementById("sponsor-note");
+    const fallbackBoxEl = document.getElementById("fallback-box");
+    const fallbackAnchorEl = document.getElementById("fallback-anchor");
 
-    let secondsLeft = 3;
+    fallbackAnchorEl.href = PRINTABLE_PAGE_URL;
 
-    const countdownInterval = setInterval(() => {
-      secondsLeft -= 1;
-      if (secondsLeft > 0) {
-        countdownEl.textContent = secondsLeft;
+    let unlockLeft = 3;
+    let printableTimer = null;
+
+    const unlockInterval = setInterval(() => {
+      unlockLeft -= 1;
+      if (unlockLeft > 0) {
+        countdownEl.textContent = unlockLeft;
       } else {
-        clearInterval(countdownInterval);
+        clearInterval(unlockInterval);
         statusEl.textContent = "Your printable planner is ready.";
         btnEl.disabled = false;
       }
     }, 1000);
 
     btnEl.addEventListener("click", () => {
-      // Open the printable page directly in a new tab on user click
-      window.open(PRINTABLE_PAGE_URL, "_blank", "noopener,noreferrer");
-
-      // Trigger the sponsor link in the current tab
-      if (SMARTLINK_URL) {
-        window.location.href = SMARTLINK_URL;
+      if (printableTimer) {
+        clearInterval(printableTimer);
       }
+
+      // Open the Adsterra offer first in a new tab
+      if (SMARTLINK_URL) {
+        window.open(SMARTLINK_URL, "_blank", "noopener,noreferrer");
+      }
+
+      let waitLeft = PRINTABLE_DELAY_SECONDS;
+      btnEl.disabled = true;
+      fallbackBoxEl.classList.add("visible");
+      noteEl.textContent = `Sponsor opened. Printable planner opens in a new tab in ${waitLeft}s...`;
+
+      printableTimer = setInterval(() => {
+        waitLeft -= 1;
+        if (waitLeft > 0) {
+          noteEl.textContent = `Sponsor opened. Printable planner opens in a new tab in ${waitLeft}s...`;
+        } else {
+          clearInterval(printableTimer);
+          noteEl.textContent = "Opening your printable planner in a new tab...";
+          btnEl.disabled = false;
+          window.open(PRINTABLE_PAGE_URL, "_blank", "noopener,noreferrer");
+        }
+      }, 1000);
     });
   </script>
 </body>
