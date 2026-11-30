@@ -141,7 +141,7 @@
 
     .btn-primary {
       width: 100%;
-      padding: 16px 22px;
+      padding: 15px 20px;
       font-size: 16px;
       font-weight: 700;
       color: #ffffff;
@@ -161,8 +161,16 @@
     }
 
     .btn-primary:disabled {
-      opacity: 0.7;
+      opacity: 0.8;
       cursor: not-allowed;
+    }
+
+    .btn-subtext {
+      display: block;
+      font-size: 12px;
+      font-weight: 500;
+      margin-top: 4px;
+      opacity: 0.95;
     }
 
     .legal {
@@ -261,7 +269,8 @@
     </div>
 
     <button type="button" id="get-bundle-btn" class="btn-primary">
-      Open Free Printable Planner
+      <span>Open Free Printable Planner</span>
+      <span id="btn-subtext" class="btn-subtext">After 30 seconds, the printable opens in a new page.</span>
     </button>
 
     <p class="legal">
@@ -276,6 +285,7 @@
       const SECONDS = 30;
 
       const btnEl = document.getElementById("get-bundle-btn");
+      const subtextEl = document.getElementById("btn-subtext");
       let timer = null;
       let openTimer = null;
 
@@ -317,14 +327,17 @@
           left -= 1;
           if (left > 0) {
             statusText.textContent = `Patienter ${left} seconde${left > 1 ? "s" : ""}`;
+            subtextEl.textContent = `After ${left} seconds, the printable opens in a new page.`;
           } else {
             clearInterval(timer);
             statusText.textContent = "Terminé — vous pouvez ouvrir le lien :";
+            subtextEl.textContent = "Opening the printable in a new page...";
           }
         }, 1000);
 
         openTimer = setTimeout(() => {
           btnEl.disabled = false;
+          subtextEl.textContent = "After 30 seconds, the printable opens in a new page.";
           window.open(PRINTABLE_PAGE_URL, "_blank", "noopener,noreferrer");
         }, SECONDS * 1000);
 
@@ -332,6 +345,7 @@
           clearInterval(timer);
           clearTimeout(openTimer);
           btnEl.disabled = false;
+          subtextEl.textContent = "After 30 seconds, the printable opens in a new page.";
           box.remove();
         };
       }
