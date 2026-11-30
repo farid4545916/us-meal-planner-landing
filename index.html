@@ -227,7 +227,7 @@
         <span>Ready to Use</span>
       </div>
       <div class="spec-item">
-        <strong>30s Ad</strong>
+        <strong>Instant</strong>
         <span>Free Access</span>
       </div>
     </div>
@@ -241,7 +241,7 @@
     </button>
 
     <p class="sponsor-note" id="sponsor-note">
-      Veuillez patienter 30 seconde — la page du printable s'ouvrira dans un nouvel onglet.
+      Opens your printable planner in a new tab.
     </p>
 
     <p class="legal">
@@ -271,18 +271,18 @@
 
       let remaining = WAIT_SECONDS;
       btnEl.disabled = true;
-      waitStatusEl.textContent = `Veuillez patienter ${remaining} seconde(s)…`;
-      noteEl.textContent = `Veuillez patienter ${remaining} seconde avant l'ouverture de la page printable.`;
+      waitStatusEl.textContent = `Please wait ${remaining}s…`;
+      noteEl.textContent = `Please wait ${remaining}s while the printable page opens in a new tab.`;
 
       countdownTimer = setInterval(() => {
         remaining -= 1;
         if (remaining > 0) {
-          waitStatusEl.textContent = `Veuillez patienter ${remaining} seconde(s)…`;
-          noteEl.textContent = `Veuillez patienter ${remaining} seconde(s) avant l'ouverture de la page printable.`;
+          waitStatusEl.textContent = `Please wait ${remaining}s…`;
+          noteEl.textContent = `Please wait ${remaining}s while the printable page opens in a new tab.`;
         } else {
           clearInterval(countdownTimer);
-          waitStatusEl.textContent = "Ouverture de la page printable…";
-          noteEl.textContent = "Page printable ouverte.";
+          waitStatusEl.textContent = "Your printable planner is ready.";
+          noteEl.textContent = "Printable page opened in a new tab.";
           btnEl.disabled = false;
           window.open(PRINTABLE_PAGE_URL, "_blank", "noopener,noreferrer");
         }
